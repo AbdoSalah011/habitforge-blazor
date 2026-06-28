@@ -1,0 +1,107 @@
+@namespace HabitForge.Components
+
+<div class="modal-overlay" @onclick="HandleOverlayClick">
+    <div class="modal" @onclick:stopPropagation="true">
+        <div class="modal__header">
+            <h2 class="modal__title">@(IsEditing ? "Edit Habit" : "New Habit")</h2>
+            <button class="modal__close" @onclick="OnClose">×</button>
+        </div>
+
+        <div class="modal__body">
+            <div class="form-group">
+                <label class="form-label">Habit Name *</label>
+                <input class="form-input" type="text" @bind="Form.Name" placeholder="e.g., Morning Run" maxlength="50" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-input form-textarea" @bind="Form.Description" placeholder="What is this habit about?" rows="2" maxlength="150"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Frequency</label>
+                    <select class="form-input form-select" @bind="FrequencyValue">
+                        <option value="Daily">Daily</option>
+                        <option value="Weekly">Weekly</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Points Value</label>
+                    <input class="form-input" type="number" @bind="Form.Points" min="1" max="100" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Icon</label>
+                <div class="icon-picker">
+                    @foreach (var icon in Icons)
+                    {
+                        <button class="icon-option @(Form.Icon == icon ? "selected" : "")"
+                                type="button" @onclick="() => Form.Icon = icon">@icon</button>
+                    }
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Color</label>
+                <div class="color-picker">
+                    @foreach (var color in Colors)
+                    {
+                        <button class="color-option @(Form.ColorHex == color ? "selected" : "")"
+                                type="button" style="background: @color"
+                                @onclick="() => Form.ColorHex = color"></button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="modal__footer">
+            <button class="btn btn--ghost" @onclick="OnClose">Cancel</button>
+            <button class="btn btn--primary" @onclick="HandleSave" disabled="@string.IsNullOrWhiteSpace(Form.Name)">
+                @(IsEditing ? "Save Changes" : "Create Habit")
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Habit? Habit { get; set; }
+    [Parameter] public EventCallback<Habit> OnSave { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private Habit Form { get; set; } = new();
+    private bool IsEditing => Habit != null;
+
+    private string FrequencyValue
+    {
+        get => Form.Frequency.ToString();
+        set => Form.Frequency = Enum.Parse<HabitFrequency>(value);
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (Habit != null)
+            Form = new Habit
+            {
+                Id = Habit.Id, Name = Habit.Name, Description = Habit.Description,
+                Frequency = Habit.Frequency, Points = Habit.Points,
+                Icon = Habit.Icon, ColorHex = Habit.ColorHex,
+                CompletionHistory = Habit.CompletionHistory, CreatedAt = Habit.CreatedAt
+            };
+        else
+            Form = new Habit { Points = 10, Icon = "⭐", ColorHex = "#6366F1" };
+    }
+
+    private async Task HandleSave()
+    {
+        if (!string.IsNullOrWhiteSpace(Form.Name))
+            await OnSave.InvokeAsync(Form);
+    }
+
+    private void HandleOverlayClick() => OnClose.InvokeAsync();
+
+    private readonly string[] Icons = { "⭐", "🔥", "💪", "🧘", "🏃", "📚", "💧", "🥗", "😴", "🎯", "🎵", "✍️", "🧹", "💊", "🌞", "🧠", "🤸", "🚴", "🏊", "🌿" };
+    private readonly string[] Colors = { "#6366F1", "#22C55E", "#F59E0B", "#EC4899", "#3B82F6", "#10B981", "#F97316", "#8B5CF6", "#EF4444", "#06B6D4" };
+}

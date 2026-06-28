@@ -1,0 +1,28 @@
+@namespace HabitForge.Components
+
+<div class="level-badge level-badge--@GetTier()">
+    <span class="level-badge__icon">@GetTierIcon()</span>
+    <span class="level-badge__text">Lvl @Level</span>
+</div>
+
+@code {
+    [Parameter] public int Level { get; set; } = 1;
+
+    private string GetTier() => Level switch
+    {
+        >= 20 => "legendary",
+        >= 15 => "epic",
+        >= 10 => "rare",
+        >= 5  => "uncommon",
+        _      => "common"
+    };
+
+    private string GetTierIcon() => Level switch
+    {
+        >= 20 => "👑",
+        >= 15 => "💎",
+        >= 10 => "🌟",
+        >= 5  => "⚡",
+        _      => "🌱"
+    };
+}

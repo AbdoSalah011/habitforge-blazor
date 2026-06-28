@@ -1,0 +1,87 @@
+@page "/achievements"
+@inject GamificationService GamifySvc
+@inject HabitService HabitSvc
+
+<PageTitle>Achievements — HabitForge</PageTitle>
+
+<div class="achievements-page fade-in">
+    <div class="achievements-summary">
+        <div class="ach-summary-card">
+            <div class="ach-summary-value">@UnlockedCount</div>
+            <div class="ach-summary-label">Unlocked</div>
+        </div>
+        <div class="ach-summary-divider"></div>
+        <div class="ach-summary-card">
+            <div class="ach-summary-value">@GamifySvc.AllAchievements.Count</div>
+            <div class="ach-summary-label">Total</div>
+        </div>
+        <div class="ach-summary-divider"></div>
+        <div class="ach-summary-card">
+            <div class="ach-summary-value">@CompletionPercent%</div>
+            <div class="ach-summary-label">Complete</div>
+        </div>
+    </div>
+
+    <ProgressBar Percent="@CompletionPercent" Color="#F59E0B" Label="Achievement Progress" />
+
+    @foreach (var rarity in new[] { "Legendary", "Epic", "Rare", "Common" })
+    {
+        var rarityAchs = GamifySvc.AllAchievements.Where(a => a.Rarity == rarity).ToList();
+        if (!rarityAchs.Any()) continue;
+
+        <div class="rarity-section">
+            <h2 class="rarity-title rarity-title--@rarity.ToLower()">
+                <span class="rarity-gem">@RarityIcon(rarity)</span>
+                @rarity
+                <span class="rarity-count">@rarityAchs.Count(a => a.IsUnlocked) / @rarityAchs.Count</span>
+            </h2>
+            <div class="achievements-grid">
+                @foreach (var ach in rarityAchs)
+                {
+                    <div class="achievement-card @(ach.IsUnlocked ? "unlocked" : "locked") rarity--@ach.Rarity.ToLower()">
+                        <div class="achievement-card__glow"></div>
+                        <div class="achievement-card__icon">
+                            @if (ach.IsUnlocked)
+                            {
+                                <span class="ach-icon">@ach.Icon</span>
+                            }
+                            else
+                            {
+                                <span class="ach-icon locked-icon">🔒</span>
+                            }
+                        </div>
+                        <div class="achievement-card__content">
+                            <div class="achievement-card__name">@ach.Name</div>
+                            <div class="achievement-card__desc">@ach.Description</div>
+                            @if (ach.IsUnlocked && ach.UnlockedAt.HasValue)
+                            {
+                                <div class="achievement-card__date">
+                                    Unlocked @ach.UnlockedAt.Value.ToString("MMM d, yyyy")
+                                </div>
+                            }
+                        </div>
+                        @if (ach.IsUnlocked)
+                        {
+                            <div class="achievement-card__badge">✓</div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private int UnlockedCount => GamifySvc.AllAchievements.Count(a => a.IsUnlocked);
+    private int CompletionPercent => GamifySvc.AllAchievements.Any()
+        ? (int)((double)UnlockedCount / GamifySvc.AllAchievements.Count * 100) : 0;
+
+    protected override void OnInitialized() => HabitSvc.OnChange += StateHasChanged;
+
+    private string RarityIcon(string rarity) => rarity switch
+    {
+        "Legendary" => "👑", "Epic" => "💜", "Rare" => "💙", _ => "⬜"
+    };
+
+    public void Dispose() => HabitSvc.OnChange -= StateHasChanged;
+}

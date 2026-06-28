@@ -1,0 +1,63 @@
+
+<div class="weekly-chart">
+    <svg viewBox="0 0 @SvgWidth @SvgHeight" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+        <!-- Grid lines -->
+        @for (int i = 0; i <= 4; i++)
+        {
+            var y = Padding + (ChartHeight / 4.0 * i);
+            <line x1="@Padding" y1="@y" x2="@(SvgWidth - Padding)" y2="@y"
+                  stroke="var(--border)" stroke-width="1" stroke-dasharray="4,4" />
+        }
+
+        <!-- Bars -->
+        @for (int i = 0; i < Data.Count; i++)
+        {
+            var (label, count) = Data[i];
+            var barH = MaxValue > 0 ? (double)count / MaxValue * ChartHeight : 0;
+            var x = Padding + i * BarSpacing + BarSpacing / 2 - BarWidth / 2;
+            var y = Padding + ChartHeight - barH;
+            var isToday = i == Data.Count - 1;
+            var fillColor = isToday ? "#6366F1" : count > 0 ? "#6366F166" : "var(--surface-2)";
+
+            <g>
+                <!-- Bar shadow / glow for today -->
+                @if (isToday && count > 0)
+                {
+                    <rect x="@(x - 2)" y="@(y - 2)" width="@(BarWidth + 4)" height="@(barH + 4)"
+                          rx="6" fill="#6366F133" />
+                }
+                <!-- Bar -->
+                <rect x="@x" y="@y" width="@BarWidth" height="@(Math.Max(barH, 2))"
+                      rx="5" fill="@fillColor" class="chart-bar">
+                </rect>
+                <!-- Count label above bar -->
+                @* @if (count > 0)
+                { *@
+                    <text x="@(x + BarWidth / 2)" y="@(y - 6)"
+                          text-anchor="middle" font-size="10" fill="var(--text-secondary)">@count</text>
+                @* } *@
+                <!-- Day label -->
+                <text x="@(x + BarWidth / 2)" y="@(SvgHeight - 4)"
+                      text-anchor="middle" font-size="10"
+                      fill="@(isToday ? "#6366F1" : "var(--text-secondary)")">@label</text>
+            </g>
+        }
+    </svg>
+
+    @if (!Data.Any() || Data.All(d => d.Count == 0))
+    {
+        <div class="chart-empty">No completions yet this week</div>
+    }
+</div>
+
+@code {
+    [Parameter] public List<(string Date, int Count)> Data { get; set; } = new();
+    [Parameter] public int MaxValue { get; set; } = 1;
+
+    private const int SvgWidth = 320;
+    private const int SvgHeight = 160;
+    private const int Padding = 20;
+    private const int ChartHeight = 110;
+    private double BarSpacing => Data.Count > 0 ? (double)(SvgWidth - Padding * 2) / Data.Count : 40;
+    private double BarWidth => Math.Max(BarSpacing * 0.55, 12);
+}

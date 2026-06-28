@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11626.173 insiders
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitForge", "HabitForge.csproj", "{2AAA153D-2D3A-124B-6666-0EBCFB416636}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2AAA153D-2D3A-124B-6666-0EBCFB416636}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2AAA153D-2D3A-124B-6666-0EBCFB416636}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2AAA153D-2D3A-124B-6666-0EBCFB416636}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2AAA153D-2D3A-124B-6666-0EBCFB416636}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6331EB9E-53C0-4F38-B9F7-9EC5CA8AA855}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,158 @@
+@page "/"
+@inject HabitService HabitSvc
+@inject GamificationService GamifySvc
+
+<PageTitle>Dashboard — HabitForge</PageTitle>
+
+<div class="dashboard fade-in">
+    <!-- Stats Row -->
+    <div class="stats-grid">
+        <div class="stat-card stat-card--points">
+            <div class="stat-card__icon">⭐</div>
+            <div class="stat-card__body">
+                <div class="stat-card__value">@GamifySvc.Stats.TotalPoints</div>
+                <div class="stat-card__label">Total Points</div>
+            </div>
+            <div class="stat-card__glow"></div>
+        </div>
+        <div class="stat-card stat-card--level">
+            <div class="stat-card__icon">🏅</div>
+            <div class="stat-card__body">
+                <div class="stat-card__value">Lvl @GamifySvc.Stats.Level</div>
+                <div class="stat-card__label">Current Level</div>
+            </div>
+            <div class="stat-card__glow"></div>
+        </div>
+        <div class="stat-card stat-card--streak">
+            <div class="stat-card__icon streak-icon">🔥</div>
+            <div class="stat-card__body">
+                <div class="stat-card__value">@GetBestStreak()</div>
+                <div class="stat-card__label">Best Streak</div>
+            </div>
+            <div class="stat-card__glow"></div>
+        </div>
+        <div class="stat-card stat-card--done">
+            <div class="stat-card__icon">✅</div>
+            <div class="stat-card__body">
+                <div class="stat-card__value">@HabitSvc.GetCompletedTodayCount() / @HabitSvc.Habits.Count</div>
+                <div class="stat-card__label">Done Today</div>
+            </div>
+            <div class="stat-card__glow"></div>
+        </div>
+    </div>
+
+    <!-- Level Progress -->
+    <div class="card level-card">
+        <div class="card__header">
+            <div class="card__title">
+                <span>Level Progress</span>
+                <LevelBadge Level="@GamifySvc.Stats.Level" />
+            </div>
+            <span class="xp-label">@GamifySvc.Stats.PointsInCurrentLevel / @GamifySvc.Stats.PointsForNextLevel XP</span>
+        </div>
+        <ProgressBar Percent="@GamifySvc.Stats.LevelProgressPercent" Color="#6366F1" ShowLabel="false" />
+        <div class="level-milestones">
+            <span>Level @GamifySvc.Stats.Level</span>
+            <span>Level @(GamifySvc.Stats.Level + 1)</span>
+        </div>
+    </div>
+
+    <!-- Today's Habits + Chart Row -->
+    <div class="dashboard-grid">
+        <!-- Today's Habits -->
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title">Today's Habits</h2>
+                <a href="/habits" class="card__link">View All →</a>
+            </div>
+            @if (!HabitSvc.IsLoaded)
+            {
+                <div class="skeleton-list">
+                    @for (int i = 0; i < 3; i++)
+                    {
+                        <div class="skeleton skeleton--habit"></div>
+                    }
+                </div>
+            }
+            else if (!HabitSvc.Habits.Any())
+            {
+                <div class="empty-state">
+                    <div class="empty-state__icon">🌱</div>
+                    <div class="empty-state__title">No habits yet</div>
+                    <div class="empty-state__text">Start building your first habit!</div>
+                    <a href="/habits" class="btn btn--primary">Add Habit</a>
+                </div>
+            }
+            else
+            {
+                <div class="habit-mini-list">
+                    @foreach (var habit in HabitSvc.Habits.Take(5))
+                    {
+                        <div class="habit-mini @(habit.IsCompletedToday ? "completed" : "")" @onclick="() => ToggleHabit(habit.Id)">
+                            <div class="habit-mini__check @(habit.IsCompletedToday ? "checked" : "")">
+                                @if (habit.IsCompletedToday) { <span>✓</span> }
+                            </div>
+                            <span class="habit-mini__icon">@habit.Icon</span>
+                            <span class="habit-mini__name">@habit.Name</span>
+                            @if (habit.CurrentStreak > 0)
+                            {
+                                <span class="habit-mini__streak">🔥@habit.CurrentStreak</span>
+                            }
+                            <span class="habit-mini__pts">+@habit.Points</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Weekly Chart -->
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title">Weekly Activity</h2>
+                <span class="card__subtitle">Last 7 days</span>
+            </div>
+            <div class="chart-container">
+                <WeeklyChart Data="@HabitSvc.GetWeeklyCompletionData()" MaxValue="@HabitSvc.Habits.Count" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Achievements -->
+    @{
+        var recentAchs = GamifySvc.AllAchievements.Where(a => a.IsUnlocked).TakeLast(4).Reverse().ToList();
+    }
+    @if (recentAchs.Any())
+    {
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title">Recent Achievements</h2>
+                <a href="/achievements" class="card__link">View All →</a>
+            </div>
+            <div class="achievements-row">
+                @foreach (var ach in recentAchs)
+                {
+                    <div class="achievement-chip achievement-chip--@ach.Rarity.ToLower()">
+                        <span class="achievement-chip__icon">@ach.Icon</span>
+                        <div class="achievement-chip__info">
+                            <span class="achievement-chip__name">@ach.Name</span>
+                            <span class="achievement-chip__rarity">@ach.Rarity</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        HabitSvc.OnChange += StateHasChanged;
+    }
+
+    private int GetBestStreak() => HabitSvc.Habits.Any() ? HabitSvc.Habits.Max(h => h.CurrentStreak) : 0;
+
+    private async Task ToggleHabit(string id) => await HabitSvc.ToggleCompletionAsync(id);
+
+    public void Dispose() => HabitSvc.OnChange -= StateHasChanged;
+}

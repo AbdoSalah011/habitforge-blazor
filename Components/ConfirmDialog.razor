@@ -1,0 +1,22 @@
+@namespace HabitForge.Components
+
+<div class="modal-overlay">
+    <div class="modal modal--sm">
+        <div class="modal__header">
+            <h2 class="modal__title">Confirm</h2>
+        </div>
+        <div class="modal__body">
+            <p class="confirm-message">@Message</p>
+        </div>
+        <div class="modal__footer">
+            <button class="btn btn--ghost" @onclick="OnCancel">Cancel</button>
+            <button class="btn btn--danger" @onclick="OnConfirm">Delete</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Message { get; set; } = "Are you sure?";
+    [Parameter] public EventCallback OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+}

@@ -1,0 +1,17 @@
+@using HabitForge.Services
+
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(Layout.MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Not found</PageTitle>
+        <LayoutView Layout="@typeof(Layout.MainLayout)">
+            <div class="not-found">
+                <h1>404</h1>
+                <p>Page not found. <a href="/">Go home</a></p>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

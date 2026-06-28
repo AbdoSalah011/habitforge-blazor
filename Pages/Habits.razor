@@ -1,0 +1,114 @@
+@page "/habits"
+@inject HabitService HabitSvc
+
+<PageTitle>My Habits — HabitForge</PageTitle>
+
+<div class="habits-page fade-in">
+    <div class="page-toolbar">
+        <div class="filter-tabs">
+            <button class="filter-tab @(Filter == "all" ? "active" : "")" @onclick='() => Filter = "all"'>All</button>
+            <button class="filter-tab @(Filter == "today" ? "active" : "")" @onclick='() => Filter = "today"'>Today</button>
+            <button class="filter-tab @(Filter == "done" ? "active" : "")" @onclick='() => Filter = "done"'>Done</button>
+        </div>
+        <button class="btn btn--primary btn--icon" @onclick="OpenAddModal">
+            <span>+</span> New Habit
+        </button>
+    </div>
+
+    @if (!HabitSvc.IsLoaded)
+    {
+        <div class="habits-grid">
+            @for (int i = 0; i < 4; i++)
+            {
+                <div class="skeleton skeleton--card"></div>
+            }
+        </div>
+    }
+    else if (!FilteredHabits.Any())
+    {
+        <div class="empty-state empty-state--full">
+            <div class="empty-state__icon">@(Filter == "done" ? "🎯" : "🌱")</div>
+            <div class="empty-state__title">
+                @(Filter == "done" ? "Nothing completed yet today" : "No habits found")
+            </div>
+            <div class="empty-state__text">
+                @(Filter == "all" ? "Create your first habit to get started!" : "Keep going — you can do it!")
+            </div>
+            @if (Filter == "all")
+            {
+                <button class="btn btn--primary" @onclick="OpenAddModal">+ Add First Habit</button>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="habits-grid">
+            @foreach (var habit in FilteredHabits)
+            {
+                <HabitCard Habit="@habit"
+                           OnToggle="HandleToggle"
+                           OnEdit="OpenEditModal"
+                           OnDelete="HandleDelete" />
+            }
+        </div>
+    }
+</div>
+
+<!-- Add/Edit Modal -->
+@if (ShowModal)
+{
+    <AddHabitModal Habit="@EditingHabit"
+                   OnSave="HandleSave"
+                   OnClose="CloseModal" />
+}
+
+<!-- Delete Confirm Dialog -->
+@if (DeletingId != null)
+{
+    <ConfirmDialog Message="Delete this habit? This cannot be undone."
+                   OnConfirm="ConfirmDelete"
+                   OnCancel="() => DeletingId = null" />
+}
+
+@code {
+    private string Filter = "all";
+    private bool ShowModal = false;
+    private Habit? EditingHabit = null;
+    private string? DeletingId = null;
+
+    private IEnumerable<Habit> FilteredHabits => Filter switch
+    {
+        "today" => HabitSvc.Habits.Where(h => !h.IsCompletedToday),
+        "done" => HabitSvc.Habits.Where(h => h.IsCompletedToday),
+        _ => HabitSvc.Habits
+    };
+
+    protected override void OnInitialized() => HabitSvc.OnChange += StateHasChanged;
+
+    private void OpenAddModal() { EditingHabit = null; ShowModal = true; }
+    private void OpenEditModal(Habit h) { EditingHabit = h; ShowModal = true; }
+    private void CloseModal() => ShowModal = false;
+
+    private async Task HandleToggle(string id) => await HabitSvc.ToggleCompletionAsync(id);
+    private void HandleDelete(string id) => DeletingId = id;
+
+    private async Task HandleSave(Habit habit)
+    {
+        if (EditingHabit == null)
+            await HabitSvc.AddHabitAsync(habit);
+        else
+            await HabitSvc.UpdateHabitAsync(habit);
+        CloseModal();
+    }
+
+    private async Task ConfirmDelete()
+    {
+        if (DeletingId != null)
+        {
+            await HabitSvc.DeleteHabitAsync(DeletingId);
+            DeletingId = null;
+        }
+    }
+
+    public void Dispose() => HabitSvc.OnChange -= StateHasChanged;
+}

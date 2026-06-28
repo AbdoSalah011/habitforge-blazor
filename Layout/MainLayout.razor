@@ -1,0 +1,134 @@
+@inherits LayoutComponentBase
+@inject HabitService HabitSvc
+@inject GamificationService GamifySvc
+@inject ThemeService ThemeSvc
+@inject NavigationManager Nav
+
+<div class="app-shell @ThemeSvc.ThemeClass" id="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar @(SidebarOpen ? "open" : "")">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <span class="logo-flame">🔥</span>
+                    <span class="logo-check">✓</span>
+                </div>
+                <span class="brand-name">HabitForge</span>
+            </div>
+            <button class="sidebar-close" @onclick="CloseSidebar">×</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <NavLink href="/" class="nav-item" Match="NavLinkMatch.All">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </NavLink>
+            <NavLink href="/habits" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">My Habits</span>
+            </NavLink>
+            <NavLink href="/achievements" class="nav-item">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Achievements</span>
+                @if (NewAchievementsCount > 0)
+                {
+                    <span class="nav-badge">@NewAchievementsCount</span>
+                }
+            </NavLink>
+            <NavLink href="/calendar" class="nav-item">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Calendar</span>
+            </NavLink>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-level-card">
+                <div class="user-avatar">@GamifySvc.Stats.Username.Substring(0, 1).ToUpper()</div>
+                <div class="user-info">
+                    <span class="user-name">@GamifySvc.Stats.Username</span>
+                    <span class="user-level-text">Level @GamifySvc.Stats.Level</span>
+                </div>
+            </div>
+            <div class="level-progress-bar">
+                <div class="level-progress-fill" style="width: @GamifySvc.Stats.LevelProgressPercent%"></div>
+            </div>
+            <div class="level-progress-label">
+                <span>@GamifySvc.Stats.PointsInCurrentLevel / @GamifySvc.Stats.PointsForNextLevel XP</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay for mobile -->
+    @if (SidebarOpen)
+    {
+        <div class="sidebar-overlay" @onclick="CloseSidebar"></div>
+    }
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-btn" @onclick="ToggleSidebar">
+                    <span></span><span></span><span></span>
+                </button>
+                <h1 class="page-title">@GetPageTitle()</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="stat-chip">
+                    <span>🔥</span>
+                    <span class="stat-value">@GetBestStreak()</span>
+                </div>
+                <div class="stat-chip">
+                    <span>⭐</span>
+                    <span class="stat-value">@GamifySvc.Stats.TotalPoints</span>
+                </div>
+                <button class="theme-toggle" @onclick="ThemeSvc.Toggle" title="Toggle theme">
+                    @(ThemeSvc.IsDarkMode ? "☀️" : "🌙")
+                </button>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="page-content">
+            @Body
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <ToastContainer />
+</div>
+
+@code {
+    private bool SidebarOpen = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await HabitSvc.InitializeAsync();
+        HabitSvc.OnChange += StateHasChanged;
+        GamifySvc.OnLevelUp += HandleLevelUp;
+        ThemeSvc.OnThemeChanged += StateHasChanged;
+    }
+
+    private void ToggleSidebar() => SidebarOpen = !SidebarOpen;
+    private void CloseSidebar() => SidebarOpen = false;
+
+    private string GetPageTitle() => Nav.Uri.Contains("habits") ? "My Habits"
+        : Nav.Uri.Contains("achievements") ? "Achievements"
+        : Nav.Uri.Contains("calendar") ? "Calendar"
+        : "Dashboard";
+
+    private int GetBestStreak() => HabitSvc.Habits.Any() ? HabitSvc.Habits.Max(h => h.CurrentStreak) : 0;
+
+    private int NewAchievementsCount => GamifySvc.AllAchievements.Count(a => a.IsUnlocked && a.UnlockedAt.HasValue &&
+        (DateTime.UtcNow - a.UnlockedAt.Value).TotalDays < 1);
+
+    private void HandleLevelUp() => StateHasChanged();
+
+    public void Dispose()
+    {
+        HabitSvc.OnChange -= StateHasChanged;
+        GamifySvc.OnLevelUp -= HandleLevelUp;
+        ThemeSvc.OnThemeChanged -= StateHasChanged;
+    }
+}

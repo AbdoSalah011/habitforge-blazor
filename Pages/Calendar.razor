@@ -1,0 +1,85 @@
+@page "/calendar"
+@inject HabitService HabitSvc
+
+<PageTitle>Calendar — HabitForge</PageTitle>
+
+<div class="calendar-page fade-in">
+    <div class="calendar-header">
+        <button class="btn btn--ghost" @onclick="PrevMonth">← Prev</button>
+        <h2 class="calendar-month-title">@CurrentDate.ToString("MMMM yyyy")</h2>
+        <button class="btn btn--ghost" @onclick="NextMonth">Next →</button>
+    </div>
+
+    <div class="card">
+        <div class="calendar-grid-header">
+            @foreach (var day in new[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
+            {
+                <div class="cal-day-header">@day</div>
+            }
+        </div>
+
+        <div class="calendar-grid">
+            @foreach (var cell in CalendarCells)
+            {
+                @if (cell == null)
+                {
+                    <div class="cal-cell cal-cell--empty"></div>
+                }
+                else
+                {
+                    var dateKey = cell.Value.ToString("yyyy-MM-dd");
+                    var completedCount = HabitSvc.Habits.Count(h =>
+                        h.CompletionHistory.TryGetValue(dateKey, out var v) && v);
+                    var totalHabits = HabitSvc.Habits.Count;
+                    var isPerfect = totalHabits > 0 && completedCount == totalHabits;
+                    var isToday = cell.Value.Date == DateTime.Today;
+                    var isFuture = cell.Value.Date > DateTime.Today;
+
+                    <div class="cal-cell @(isToday ? "cal-cell--today" : "") @(isPerfect ? "cal-cell--perfect" : "") @(isFuture ? "cal-cell--future" : "")">
+                        <span class="cal-day-num">@cell.Value.Day</span>
+                        @if (!isFuture && totalHabits > 0 && completedCount > 0)
+                        {
+                            <div class="cal-dots">
+                                @for (int i = 0; i < Math.Min(completedCount, 5); i++)
+                                {
+                                    <span class="cal-dot @(isPerfect ? "cal-dot--perfect" : "")"></span>
+                                }
+                            </div>
+                            <span class="cal-count">@completedCount/@totalHabits</span>
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="calendar-legend">
+        <div class="legend-item"><span class="cal-dot cal-dot--perfect"></span> Perfect day</div>
+        <div class="legend-item"><span class="cal-dot"></span> Partial completion</div>
+        <div class="legend-item"><span class="cal-cell--today-demo"></span> Today</div>
+    </div>
+</div>
+
+@code {
+    private DateTime CurrentDate = DateTime.Today;
+
+    private List<DateTime?> CalendarCells
+    {
+        get
+        {
+            var cells = new List<DateTime?>();
+            var firstDay = new DateTime(CurrentDate.Year, CurrentDate.Month, 1);
+            var startOffset = (int)firstDay.DayOfWeek;
+            var daysInMonth = DateTime.DaysInMonth(CurrentDate.Year, CurrentDate.Month);
+
+            for (int i = 0; i < startOffset; i++) cells.Add(null);
+            for (int d = 1; d <= daysInMonth; d++)
+                cells.Add(new DateTime(CurrentDate.Year, CurrentDate.Month, d));
+            return cells;
+        }
+    }
+
+    private void PrevMonth() => CurrentDate = CurrentDate.AddMonths(-1);
+    private void NextMonth() => CurrentDate = CurrentDate.AddMonths(1);
+}

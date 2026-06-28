@@ -1,0 +1,147 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|e:\\visual studio 2026\\real projects\\habitforge\\services\\gamificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|solutionrelative:services\\gamificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|e:\\visual studio 2026\\real projects\\habitforge\\pages\\achievements.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|solutionrelative:pages\\achievements.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|e:\\visual studio 2026\\real projects\\habitforge\\models\\userstats.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|solutionrelative:models\\userstats.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|e:\\visual studio 2026\\real projects\\habitforge\\models\\habit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|solutionrelative:models\\habit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|e:\\visual studio 2026\\real projects\\habitforge\\wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|solutionrelative:wwwroot\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|e:\\visual studio 2026\\real projects\\habitforge\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|solutionrelative:wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|e:\\visual studio 2026\\real projects\\habitforge\\components\\weeklychart.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2AAA153D-2D3A-124B-6666-0EBCFB416636}|HabitForge.csproj|solutionrelative:components\\weeklychart.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GamificationService.cs",
+              "DocumentMoniker": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Services\\GamificationService.cs",
+              "RelativeDocumentMoniker": "Services\\GamificationService.cs",
+              "ToolTip": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Services\\GamificationService.cs",
+              "RelativeToolTip": "Services\\GamificationService.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAgwB0AAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T13:18:31.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Achievements.razor",
+              "DocumentMoniker": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Pages\\Achievements.razor",
+              "RelativeDocumentMoniker": "Pages\\Achievements.razor",
+              "ToolTip": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Pages\\Achievements.razor",
+              "RelativeToolTip": "Pages\\Achievements.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-05T13:17:39.123Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UserStats.cs",
+              "DocumentMoniker": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Models\\UserStats.cs",
+              "RelativeDocumentMoniker": "Models\\UserStats.cs",
+              "ToolTip": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Models\\UserStats.cs",
+              "RelativeToolTip": "Models\\UserStats.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAUwDYAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T13:06:12.66Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Habit.cs",
+              "DocumentMoniker": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Models\\Habit.cs",
+              "RelativeDocumentMoniker": "Models\\Habit.cs",
+              "ToolTip": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Models\\Habit.cs",
+              "RelativeToolTip": "Models\\Habit.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-05T13:04:26.13Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "app.css",
+              "DocumentMoniker": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\wwwroot\\css\\app.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\app.css",
+              "ToolTip": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\wwwroot\\css\\app.css",
+              "RelativeToolTip": "wwwroot\\css\\app.css",
+              "ViewState": "AgIAAMQIAAAAAAAAAAAUwPgIAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-04-05T12:04:47.269Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "index.html",
+              "DocumentMoniker": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "wwwroot\\index.html",
+              "ToolTip": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\wwwroot\\index.html",
+              "RelativeToolTip": "wwwroot\\index.html",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABwAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-04-05T12:04:16.875Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WeeklyChart.razor",
+              "DocumentMoniker": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Components\\WeeklyChart.razor",
+              "RelativeDocumentMoniker": "Components\\WeeklyChart.razor",
+              "ToolTip": "E:\\Visual Studio 2026\\Real Projects\\HabitForge\\Components\\WeeklyChart.razor",
+              "RelativeToolTip": "Components\\WeeklyChart.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-05T11:35:43.479Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
